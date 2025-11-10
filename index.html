@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Exploration: Data Analysis in Python</title>
+    <!-- 1. Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Load Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 3. Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Base slide class */
+        .slide {
+            width: 100%;
+            height: 100vh; /* Full viewport height */
+            padding: 4rem; /* 64px */
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            /* Fade-in animation */
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        /* Active slide class */
+        .slide.active {
+            display: flex;
+        }
+        
+        /* Simple keyframe animation for the fade-in */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom list styles */
+        .slide ul {
+            list-style-type: none; /* Remove default bullets */
+            padding-left: 0;
+        }
+        .slide ul li {
+            position: relative;
+            padding-left: 2.5rem; /* Space for custom bullet */
+            margin-bottom: 1rem; /* 16px */
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.6;
+        }
+        .slide ul li::before {
+            content: '■'; /* Custom bullet character */
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #06b6d4; /* Tailwind cyan-500 */
+            font-size: 1.25rem; /* 20px */
+            line-height: 1.6;
+        }
+
+        /* Code block styling */
+        pre {
+            background-color: #1F2937; /* gray-800 */
+            color: #E5E7EB; /* gray-200 */
+            padding: 1.5rem;
+            border-radius: 0.5rem; /* rounded-lg */
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 overflow-hidden">
+
+    <!-- Presentation Container -->
+    <div id="presentation-container">
+
+        <!-- Slide 1: Title Slide -->
+        <div class="slide active" id="slide-1">
+            <h2 class="text-2xl font-semibold text-cyan-400">Tool Exploration: Data Analysis in Python</h2>
+            <h1 class="text-6xl font-bold my-6">Featuring: Pandas & Plotly</h1>
+            <p class="text-2xl text-gray-400 mt-12">Indranil Bhattacharyya</p>
+            <p class="text-2xl text-gray-400">Data Visualization Design [BSCS4001]</p>
+            <p class="text-2xl text-gray-400">Indian Institute of Technology Madras</p>
+        </div>
+
+        <!-- Slide 2: The Assignment -->
+        <div class="slide" id="slide-2">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">The Assignment</h2>
+            
+            <h3 class="text-2xl font-semibold mb-4">Task:</h3>
+            <ul class="mb-8">
+                <li>Select one of the provided tools and explore it thoroughly.</li>
+                <li>Use the tool to <strong>create something</strong>.</li>
+                <li>Prepare a 20-minute presentation to introduce the tool to the class.</li>
+            </ul>
+            
+            <h3 class="text-2xl font-semibold mb-4">Objective:</h3>
+            <ul>
+                <li>Highlight the tool's <strong>possibilities</strong> and <strong>limitations</strong>.</li>
+                <li>Share <strong>personal insights</strong> and resources.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 3: The "Tool" I Explored -->
+        <div class="slide" id="slide-3">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">The "Tool" I Explored</h2>
+            <p class="text-xl mb-8">The tool I chose isn't a single application but an <strong>ecosystem</strong> of powerful libraries used by data scientists worldwide:</p>
+            <h1 class="text-5xl font-bold text-center my-6">The Python Data Analysis Stack</h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
+                <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-2">Jupyter Notebook</h3>
+                    <p class="text-gray-300">The interactive "lab" environment.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-2">Pandas</h3>
+                    <p class="text-gray-300">The "Excel of Python" for data manipulation.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold mb-2 text-cyan-400">Plotly</h3>
+                    <p class="text-gray-300">The high-level library for **interactive** charts.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: A Brief Overview -->
+        <div class="slide" id="slide-4">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">A Brief Overview</h2>
+            <ul class="space-y-6">
+                <li><strong>Jupyter Notebook:</strong> An open-source web app to create and share documents with live code, equations, visualizations, and narrative text. Perfect for "showing your work."</li>
+                <li><strong>Pandas:</strong> The most popular Python library for data manipulation. Its primary tool is the <strong>DataFrame</strong>—a powerful, flexible table structure.</li>
+                <li class="text-cyan-300"><strong>Plotly:</strong> A modern, powerful visualization library for creating rich, **interactive**, and web-ready charts. It's known for being easy to use (like Seaborn) but producing charts you can zoom, pan, and hover over (unlike Matplotlib).</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 5: Main Features (Pandas) -->
+        <div class="slide" id="slide-5">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Main Features (Pandas)</h2>
+            <p class="text-xl mb-6">Pandas is the workhorse for getting your data ready. Its main features are:</p>
+            <ul>
+                <li><strong>Reading & Writing Data:</strong> Easily read from (and write to) CSVs, Excel files, SQL databases, and more.
+                    <pre class="text-sm mt-2">`import pandas as pd`<br>`df = pd.read_csv('my_file.csv')`</pre>
+                </li>
+                <li><strong>The DataFrame:</strong> A fast and efficient 2D table (like a spreadsheet) with labeled axes (rows and columns).</li>
+                <li><strong>Data Cleaning:</strong> Easily find and handle missing data (`.isnull()`, `.fillna()`).</li>
+                <li><strong>Grouping & Aggregating:</strong> Powerful "Group By" operations to summarize data.
+                    <pre class="text-sm mt-2">`df.groupby('state')['AQI'].mean()`</pre>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Slide 6: Main Features (Plotly) -->
+        <div class="slide"id="slide-6">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Main Features (Plotly)</h2>
+            <p class="text-xl mb-6">Plotly is used for creating rich, interactive visualizations.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-100">Plotly Express (The "Easy Button")</h3>
+                    <ul>
+                        <li>A simple, high-level interface. (Often imported as `px`).</li>
+                        <li>Works directly with Pandas DataFrames.</li>
+                        <li>Creates beautiful, complex charts (histograms, bar charts, scatter plots, **maps**) in one line of code.</li>
+                        <pre class="text-sm mt-2">`import plotly.express as px`<br>`fig = px.bar(df, x='state', y='AQI')`<br>`fig = px.choropleth(...)`</pre>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-100">Plotly Graph Objects (The "Engine")</h3>
+                    <ul>
+                        <li>A low-level interface for full control.</li>
+                        <li>Used for highly custom, complex, or multi-chart figures.</li>
+                        <li>More complex, but gives you power over every single element.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-xl mt-8 text-center p-4 bg-gray-800 rounded-lg">Its key feature is **Interactivity**: All charts come with hover-to-see-data, zoom, and pan controls built-in.</p>
+        </div>
+
+        <!-- Slide 7: Demonstration: The Goal -->
+        <div class="slide" id="slide-7">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demonstration: The Goal</h2>
+            <p class="text-xl mb-6">For my demonstration, I used the notebook to <strong>create insights</strong> from a real-world dataset.</p>
+            <ul>
+                <li><strong>The Dataset:</strong> Air Quality Index (AQI) data, including columns like `state`, `city`, `station`, `last_update`, and various pollutant levels.</li>
+                <li><strong>The Goal:</strong> To analyze this raw CSV file to understand air quality patterns.</li>
+                <li><strong>The "Creation":</strong> A set of **interactive visualizations** and conclusions we can draw from the data.</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Demo: Step 1 - Load & Inspect Data -->
+        <div class="slide" id="slide-8">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demo: Step 1 - Load & Inspect Data</h2>
+            <p class="text-xl mb-4">First, I used <strong>Pandas</strong> to load the data into a DataFrame and inspect it.</p>
+            <pre><code class="language-python">
+# Import the pandas library
+import pandas as pd
+
+# Read the CSV file into a DataFrame
+df = pd.read_csv('air_quality.csv')
+
+# Display the first 5 rows
+print(df.head())
+            </code></pre>
+            <p class="text-xl mt-6 mb-2">Output (from the notebook):</p>
+            <pre class="text-sm"><code class="language-text">
+  country  state   city                      station          last_update  ...
+0   India  Bihar  Buxar  Charitra Van, Buxar - BSPCB  09-11-2025 18:00:00  ...
+1   India  Bihar  Buxar  Charitra Van, Buxar - BSPCB  09-11-2025 18:00:00  ...
+2   India  Bihar  Buxar  Charitra Van, Buxar - BSPCB  09-11-2025 18:00:00  ...
+            </code></pre>
+        </div>
+        
+        <!-- Slide 9: Demo: Step 2 - Clean & Prepare Data -->
+        <div class="slide" id="slide-9">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demo: Step 2 - Clean & Prepare Data</h2>
+            <p class="text-xl mb-6">Real-world data is messy. Before creating charts, I had to clean it:</p>
+            <ul>
+                <li><strong>Check for Missing Data:</strong> See which columns have null values.
+                    <pre class="text-sm mt-2">`df.isnull().sum()`</pre>
+                </li>
+                <li><strong>Convert Data Types:</strong> The `last_update` column was text; it needed to be a `datetime` object.
+                    <pre class="text-sm mt-2">`df['last_update'] = pd.to_datetime(df['last_update'])`</pre>
+                </li>
+                <li><strong>Handle Duplicates:</strong> The snippet showed duplicate rows, so I would remove them.
+                    <pre class="text-sm mt-2">`df.drop_duplicates(inplace=True)`</pre>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Demo: Step 3 - Create (Charts & Info) -->
+        <div class="slide" id="slide-10">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demo: Step 3 - Create (Geospatial Analysis)</h2>
+            <p class="text-xl mb-6">Now, using <strong>Plotly Express</strong> to create your interactive geospatial heatmaps.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart 1 Placeholder -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">Analysis 1: PM2.5 Concentration</h3>
+                    <!-- Include Medium Zoom -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+
+<img id="zoom-image" src="newplot (1).png" alt="Plot Image"
+     class="w-full h-96 object-contain rounded-lg border-2 border-gray-700 bg-gray-800" />
+
+<script>
+  mediumZoom('#zoom-image', {
+    background: 'rgba(0, 0, 0, 0.8)',
+    margin: 20,
+  })
+</script>
+                    <p class="mt-2 text-gray-300">An interactive Geospatial density heatmap showing the density of PM2.5 across India.</p>
+                    <pre class="text-sm mt-2">`fig = px.density_mapbox(...)`<br>`fig.show()`</pre>
+                </div>
+                
+                <!-- Chart 2 Placeholder -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">Analysis 2: SO2 Concentration</h3>
+                    <!-- Include Medium Zoom -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+
+<img id="zoom-image" src="newplot (2).png" alt="Plot Image"
+     class="w-full h-96 object-contain rounded-lg border-2 border-gray-700 bg-gray-800" />
+
+<script>
+  mediumZoom('#zoom-image', {
+    background: 'rgba(0, 0, 0, 0.8)',
+    margin: 20,
+  })
+</script>
+                    <p class="mt-2 text-gray-300">A second map visualizing the geospatial distribution of Sulphur Dioxide (SO2).</p>
+                    <pre class="text-sm mt-2">`fig = px.density_mapbox(...)`<br>`fig.show()`</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Demo: Step 3 - Deeper Insights -->
+        <div class="slide" id="slide-11">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demo: Step 3 - Deeper Insights</h2>
+            <p class="text-xl mb-6">More focused analysis - State Level Analysis</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart 3 Placeholder -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">Visualization of PM2.5 Concentration Data Collected from Delhi Monitoring Stations</h3>
+                    
+                        <!-- Include Medium Zoom -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+
+<img id="zoom-image" src="newplot (3).png" alt="Plot Image"
+     class="w-full h-96 object-contain rounded-lg border-2 border-gray-700 bg-gray-800" />
+
+<script>
+  mediumZoom('#zoom-image', {
+    background: 'rgba(0, 0, 0, 0.8)',
+    margin: 20,
+  })
+</script>
+
+
+
+
+                    <p class="mt-2 text-gray-300">Air Quality Insights: PM2.5 Levels by Monitoring Station in Delhi</p>
+                    <pre class="text-sm mt-2">`fig = px.bar(...)`<br>`fig.show()`</pre>
+                </div>
+                
+                <!-- Chart 4 Placeholder -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">SO₂ Concentration Levels Across Monitoring Stations in Delhi</h3>
+                    
+                        <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+
+<img id="zoom-image" src="newplot (4).png" alt="Plot Image"
+     class="w-full h-96 object-contain rounded-lg border-2 border-gray-700 bg-gray-800" />
+
+<script>
+  mediumZoom('#zoom-image', {
+    background: 'rgba(0, 0, 0, 0.8)',
+    margin: 20,
+  })
+</script>
+
+
+
+                    <p class="mt-2 text-gray-300">Spatial Variation of SO₂ Concentration Across Delhi</p>
+                    <pre class="text-sm mt-2">`fig = px.bar(...)`<br>`fig.show()`</pre>
+                </div>
+            </div>
+        </div>
+        
+       
+
+
+
+
+        <!-- Slide 12: Demo: Step 4 - Algorithmic Insights -->
+        <div class="slide" id="slide-12">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Demo: Step 4 - Algorithmic Insights</h2>
+            <p class="text-xl mb-6">Finally, I combined these tools to create something predictive: a "Safe Walk" generator.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart 5 Placeholder -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">Analysis 5: Low-Exposure Pathfinding</h3>
+                    <div class="w-full h-96 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 border-2 border-gray-700">
+                        <!-- User provided newplot (5).jpg -->
+                        <script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+
+<img id="zoom-image" src="newplot (5).png" alt="Plot Image"
+     class="w-full h-96 object-contain rounded-lg border-2 border-gray-700 bg-gray-800" />
+
+<script>
+  mediumZoom('#zoom-image', {
+    background: 'rgba(0, 0, 0, 0.8)',
+    margin: 20,
+  })
+</script>
+                    </div>
+                </div>
+                
+                <!-- Explanation -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">How it Works:</h3>
+                    <ul class="space-y-4">
+                        <li><strong>Build a Graph:</strong> Used the `networkx` library to create a graph of all monitoring stations.</li>
+                        <li><strong>Define "Cost":</strong> The "cost" to travel between stations = `distance * average_pollution`.</li>
+                        <li><strong>Find Path:</strong> Used a **Greedy Algorithm** (and Dijkstra's) to find the path with the lowest total exposure "cost".</li>
+                        <li><strong>The Creation:</strong> A practical, data-driven route for an evening walk that actively avoids high-pollution zones.</li>
+                    </ul>
+                    <pre class="text-sm mt-4">`path = greedy_safest_path(G, ...)`<br>`fig = plot_path_map(stations, path)`<br>`fig.show()`</pre>
+                </div>
+            </div>
+        </div>
+        
+
+
+         <!-- Slide 12: The "Creation": From Data to Insight -->
+        <div class="slide" id="slide-13">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">The "Creation": From Data to Insight</h2>
+            <p class="text-xl mb-6">So, what did I actually *create*?</p>
+            <p class="text-xl mb-6">I used the Python stack to transform a raw, messy CSV file into an <strong>interactive geospatial analysis of pollutant data.</strong></p>
+            
+            <h3 class="text-2xl font-semibold mb-4">The creation is the insight itself:</h3>
+            <ol class="list-decimal list-inside text-xl space-y-4">
+                <li>A clear set of maps identifying which regions are hotspots for specific pollutants (PM2.5, SO2, etc.).</li>
+                <li>A data-backed, visual tool for comparing the spread of different types of pollutants.</li>
+                <li>An **interactive** report that allows the audience to zoom in and explore specific areas of interest.</li>
+            </ol>
+            
+            <p class="text-xl mt-8 p-6 bg-cyan-900 border border-cyan-700 rounded-lg">This entire notebook can be re-run, shared, and updated with new data.</p>
+        </div>
+
+
+
+        
+        <!-- Slide 13: Personal Insights: Strengths -->
+        <div class="slide" id="slide-14">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Personal Insights: Strengths (The Possibilities)</h2>
+            <ul>
+                <li><strong>Interactivity is King:</strong> This is Plotly's huge advantage. Being able to hover, zoom, and pan charts lets you (and your audience) explore the data, not just *look* at it.</li>
+                <li><strong>Power & Flexibility:</strong> You are not limited by a program's buttons. You can code any analysis. It handles datasets from 100 rows to 100 million.</li>
+                <li><strong>Beautiful Defaults:</strong> Plotly charts look modern and professional right out of the box with very little effort.</li>
+                <li><strong>Reproducibility:</strong> A Jupyter Notebook is a complete, runnable record of your analysis from start to finish.</li>
+                <li><strong>Free & Open Source:</strong> The entire stack is 100% free.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 14: Personal Insights: Weaknesses -->
+        <div class="slide" id="slide-15">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Personal Insights: Weaknesses (The Limitations)</h2>
+            <ul>
+                <li><strong>Steep Learning Curve:</strong> Like any code-first tool, you must learn Python and Pandas syntax. It's not a drag-and-drop tool.</li>
+                <li><strong>Complexity vs. Simplicity:</strong> `Plotly Express` is simple, but if you want to customize heavily, you must learn `Plotly Graph Objects`, which is much more complex.</li>
+                <li><strong>Static Exports:</strong> While the charts are interactive, exporting them as a *static* image (like a `.png` for a Word doc) requires an extra library (`kaleido`) which can be tricky to install.</li>
+                <li><strong>File Size:</strong> Saving a notebook with many interactive Plotly charts, or exporting to a standalone HTML file, can result in large files because the interactive code is embedded.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 15: Resources Used -->
+        <div class="slide" id="slide-16">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Resources Used</h2>
+            
+            <h3 class="text-2xl font-semibold mb-4">Core Components:</h3>
+            <ul>
+                <li><strong>Tool:</strong> The Python Data Analysis Stack (Jupyter, Pandas, Plotly)</li>
+                <li><strong>Dataset:</strong> Air Quality Index (India) - from the provided notebook.</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Official Documentation (My primary resource):</h3>
+            <ul class="text-lg">
+                <li>Pandas: <a href="https://pandas.pydata.org/pandas-docs/stable/" target="_blank" class="text-cyan-400 hover:underline">https://pandas.pydata.org/pandas-docs/stable/</a></li>
+                <li>Plotly: <a href="https://plotly.com/python/" target="_blank" class="text-cyan-400 hover:underline">https://plotly.com/python/</a></li>
+            </ul>
+            
+            <h3 class="text-2xl font-semibold mt-8 mb-4">Community & Learning:</h3>
+            <ul class="text-lg">
+                <li><strong>Stack Overflow:</strong> For specific coding errors ("How do I...?")</li>
+                <li><strong>Kaggle:</strong> An excellent site for finding datasets and seeing how others have analyzed them.</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 16: Conclusion & Q&A -->
+        <div class="slide" id="slide-17">
+            <h2 class="text-4xl font-bold mb-8 text-cyan-400">Conclusion</h2>
+            <p class="text-2xl leading-relaxed mb-8">
+                The <strong>Python, Pandas, & Plotly Stack</strong> is an incredibly powerful and modern "tool" for anyone who needs to perform serious, *exploratory* data analysis.
+            </p>
+            <p class="text-2xl leading-relaxed bg-gray-800 p-8 rounded-lg">
+                While it has a learning curve, its ability to produce <strong>interactive</strong>, <strong>customizable</strong>, and <strong>reproducible</strong> insights makes it an essential and highly valuable skill.
+            </p>
+            <h1 class="text-6xl font-bold text-center mt-24">Thank you.</h1>
+            <h2 class="text-5xl font-semibold text-center text-cyan-400 mt-4">Questions?</h2>
+        </div>
+        
+    </div>
+    
+    <!-- Navigation UI -->
+    <div class="fixed bottom-6 left-6 text-gray-400 text-sm" id="slide-counter">
+        Slide 1 / 16
+    </div>
+    <div class="fixed bottom-6 right-6 text-gray-400 text-sm">
+        Use &larr; &rarr; keys to navigate
+    </div>
+
+    <!-- 4. JavaScript for Navigation -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                // Ensure index is within bounds
+                if (index >= totalSlides) {
+                    index = 0;
+                } else if (index < 0) {
+                    index = totalSlides - 1;
+                }
+
+                // Hide all slides
+                slides.forEach((slide) => {
+                    slide.classList.remove('active');
+                });
+
+                // Show the new current slide
+                slides[index].classList.add('active');
+
+                // Update current slide index
+                currentSlide = index;
+
+                // Update slide counter
+                slideCounter.textContent = `Slide ${currentSlide + 1} / ${totalSlides}`;
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') {
+                    // Prevent default space bar scroll
+                    e.preventDefault(); 
+                    showSlide(currentSlide + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            // Initial setup
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
